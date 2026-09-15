@@ -1,17 +1,15 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import styles from "./ProductDetails.module.css";
 import { useNavigate } from "react-router-dom";
 import MinusIcon from "../../../UI/Icons/MinusIcon";
 import PlusIcon from "../../../UI/Icons/PlusIcon";
 import { useDispatch, useSelector } from "react-redux";
 import { authSelector } from "../../../../redux/reducers/authReducer";
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { db } from "../../../../config/firebase";
+
 import {
   cardSelector,
   deleteItemAsyncState,
   getCardAsyncState,
-  getCardData,
   removeCardAsyncState,
 } from "../../../../redux/reducers/cartReducer";
 import { toast } from "react-toastify";
@@ -26,7 +24,7 @@ const ProductDetails = ({
 }) => {
   const { user } = useSelector(authSelector);
 
-  const { cards, loading, error } = useSelector(cardSelector);
+  const { cards } = useSelector(cardSelector);
 
   const [productAddingToCart, setProductAddingToCart] = useState(false);
   const [productRemovingFromCart, setProductRemovingCart] = useState(false);

@@ -28,7 +28,7 @@ function HomePage() {
   // Fetch products on app mount
   useEffect(() => {
     dispatch(getProductAsyncState(data));
-  }, []);
+  }, [dispatch]);
 
   console.log("Datata>>>", products);
   const filteredProducts = products.filter((p) => {

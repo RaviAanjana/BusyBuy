@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Loader from "../../components/UI/Loader/Loader";
 import styles from "./OrdersPage.module.css";
 import OrderTable from "../../components/OrderTable/OrderTable";
@@ -15,13 +15,7 @@ const OrdersPage = () => {
 
   // Fetch user orders from firestore
 
-  useEffect(() => {
-    if (user) {
-      fetchOrderData();
-    }
-  }, [user]);
-
-  const fetchOrderData = async () => {
+  const fetchOrderData = useCallback(async () => {
     try {
       setLoading(true);
       const docRef = doc(db, "order", user.uid);
@@ -29,14 +23,20 @@ const OrdersPage = () => {
 
       if (snapDoc.exists()) {
         const existData = snapDoc.data();
-        setOrders(existData.order);
+        setOrders(existData.orders || []); // ✅ plural field
       }
     } catch (error) {
       toast.error(error.message);
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user) {
+      fetchOrderData();
+    }
+  }, [user, fetchOrderData]);
 
   if (loading) {
     return <Loader />;

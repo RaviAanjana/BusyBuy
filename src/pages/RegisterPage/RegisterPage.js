@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import { toast } from "react-toastify";
 import styles from "./RegisterPage.module.css";
 import { useDispatch, useSelector } from "react-redux";
@@ -18,7 +18,7 @@ const RegisterPage = () => {
 
   // If user is authenticated redirect him to home page
 
-  const { user, error, loading } = useSelector(authSelector);
+  const { user, loading } = useSelector(authSelector);
 
   useEffect(() => {
     if (user) {

@@ -141,7 +141,7 @@ export const cardSlice = createSlice({
         state.error = action.payload;
       })
       .addCase(removeCardAsyncState.fulfilled, (state, action) => {
-        const { productId, cards } = action.payload;
+        const { cards } = action.payload;
         state.cards = cards;
       })
       .addCase(deleteItemAsyncState.fulfilled, (state, action) => {

@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import "./Navbar.css";
 //Icons..
@@ -15,9 +14,9 @@ import { toast } from "react-toastify";
 
 const Navbar = () => {
   const dispatch = useDispatch();
-  const [click, setClick] = useState(false);
+  const click = false;
 
-  const { user, error, loading } = useSelector(authSelector);
+  const { user } = useSelector(authSelector);
 
   const isAuthenticated = user;
 

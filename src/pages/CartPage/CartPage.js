@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Loader from "../../components/UI/Loader/Loader";
 import ProductList from "../../components/Product/ProductList/ProductList";
 import styles from "./CartPage.module.css";
@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   cardSelector,
   clearcard,
-  getCardAsyncState,
   getCardData,
 } from "../../redux/reducers/cartReducer";
 import { authSelector } from "../../redux/reducers/authReducer";
@@ -24,17 +23,12 @@ const CartPage = () => {
   const [loading, setLoading] = useState(false);
   // Fetch all cart products for the user\\
 
-  useEffect(() => {
-    if (user) fetchCardData();
-  }, [user]);
-
-  const fetchCardData = async () => {
+  const fetchCardData = useCallback(async () => {
     setLoading(true);
     try {
       const docRef = doc(db, "card", user.uid);
       const snapDoc = await getDoc(docRef);
       if (snapDoc.exists()) {
-        console.log("heelo", snapDoc.exists());
         const cartData = snapDoc.data().cards || [];
         dispatch(getCardData(cartData));
       } else {
@@ -45,7 +39,11 @@ const CartPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user, dispatch]); // ✅ dependencies यहाँ
+
+  useEffect(() => {
+    if (user) fetchCardData();
+  }, [user, fetchCardData]); // ✅ अब warning नहीं आएगी
 
   const totalPrice = cartProducts.reduce(
     (acc, item) => acc + item.price * item.quantity,

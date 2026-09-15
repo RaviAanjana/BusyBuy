@@ -19,7 +19,7 @@ const addDataToCollection = async () => {
       batch.set(docRef, product);
     });
 
-    const res = await batch.commit();
+    await batch.commit();
   } catch (error) {
     console.log(error);
   }
@@ -35,7 +35,7 @@ const getProductsUsingProductIds = async (cart) => {
   const productsRef = collection(db, "products");
 
   const productsSnapshot = await getDocs(
-    query(productsRef, where("id", "in", productIds))
+    query(productsRef, where("id", "in", productIds)),
   );
 
   const productsData = productsSnapshot.docs.map((doc) => ({

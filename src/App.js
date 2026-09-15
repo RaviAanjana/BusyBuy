@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import "./App.css";
 import { Route, Routes } from "react-router-dom";
 import HomePage from "./pages/HomePage/HomePage";
@@ -31,7 +31,7 @@ function App() {
         );
       }
     });
-  }, [dispatch]);
+  }, [dispatch, auth]);
 
   return (
     <div className="App">

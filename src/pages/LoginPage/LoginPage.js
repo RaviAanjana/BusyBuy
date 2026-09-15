@@ -14,7 +14,7 @@ const LoginPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { user, error, loading } = useSelector(authSelector);
+  const { user, loading } = useSelector(authSelector);
   // If user is authenticated redirect him to home page
 
   useEffect(() => {
